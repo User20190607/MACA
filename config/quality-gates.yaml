@@ -1,0 +1,8 @@
+version: "3.1.0"
+statuses: [PASS, CONDITIONAL_PASS, HOLD, NOT_TESTED]
+coverage_states: [未覆盖, 已定位, 已提取, 已解释, 已审计, 不可访问, 不适用]
+rules:
+  - Every layer/section checkpoint ends with 1–2 targeted questions.
+  - A bare letter answer is not automatically proof of understanding.
+  - “暂不补充” means no additional explanation, not demonstrated mastery.
+  - Conditional pass carries named uncertainties forward.
