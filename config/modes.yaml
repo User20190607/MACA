@@ -1,0 +1,9 @@
+version: "3.1.0"
+default_mode: B
+modes:
+  A: {name: Rapid Triage, stages: [Stage 0], note: "Navigation only; no coverage waiver"}
+  B: {name: Core Deep Reading, stages: [Stage 0, Coverage Manifest, Chapter Reading, Four Layers, Stage 5]}
+  C: {name: Research Mining, extends: B, roles: [adversarial_reviewer, research_synthesizer, experiment_auditor]}
+  D: {name: Engineering Translation, extends: B, roles: [code_reproducer, experiment_auditor]}
+  E: {name: Reverse Feynman, stages: [User Explanation, Diagnostic Questions, Correction, Understanding Ledger]}
+coverage_policy: {silent_omission: forbidden, original_order: true, navigation_can_skip_content: false, inaccessible_must_be_reported: true}
