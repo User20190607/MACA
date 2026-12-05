@@ -1,0 +1,46 @@
+schema_version: "0.1"
+execution_record:
+  run_id: "unique-run-id"
+  task_id: "stable-task-id"
+  parent_run_id: null
+  timestamp_started: "ISO-8601"
+  timestamp_finished: "ISO-8601-or-null"
+  actor:
+    actor_id: "provider-instance-or-human-id"
+    actor_type: "model_instance | tool | deterministic_validator | human | simulated_role"
+    provider: "optional"
+    model_or_tool: "optional"
+    version: "optional"
+    independence_level: "L0 | L1 | L2 | L3 | L4"
+  role: "role-name"
+  execution_status: "EXECUTED | SIMULATED | NOT_EXECUTED | BLOCKED | UNVERIFIED"
+  inputs:
+    - ref: "source-or-artifact-id"
+      version_or_hash: "optional"
+      scope: "pages/sections/records"
+  actions:
+    - action_id: "step-id"
+      action_type: "read | search | parse | compute | call_tool | compare | review | write"
+      description: "observable action"
+      tool_or_environment: "optional"
+      result_ref: "artifact-id-or-null"
+  outputs:
+    - artifact_id: "stable-artifact-id"
+      path_or_url: "location"
+      media_type: "text/markdown/json/csv/etc"
+      hash: "optional"
+  acceptance_criteria:
+    - criterion_id: "AC-01"
+      criterion: "testable condition"
+      status: "PASS | FAIL | NOT_TESTED"
+      evidence_refs: []
+  verification:
+    verifier_run_ids: []
+    independence_level: "L0 | L1 | L2 | L3 | L4 | NONE"
+    result: "VERIFIED | PARTIALLY_VERIFIED | FAILED | UNVERIFIED"
+    caveats: []
+  failures_and_retries:
+    - event: "failure/retry/correction"
+      reason: "why"
+      supersedes: "prior-artifact-id-or-null"
+  notes: []
