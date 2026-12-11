@@ -28,6 +28,22 @@ Default: Mode B.
 - D — Engineering Translation: B plus paper-to-code mapping, toy pseudocode, shape/unit checks, compute and hyperparameter audit.
 - E — Reverse Feynman: user explains; assistant probes as a critical mentor and updates understanding ledger.
 
+## Three-pass reading
+Use this route when the reader requests three-pass reading or wants to decide how deeply to read a paper. Reuse Modes A–E, the Coverage Manifest, and the Evidence Ledger. The time estimates below are reading budgets for the reader. If the reader stops after either of the first two passes, report the material inspected and the work pending.
+
+### Pass 1 — Triage (about 5–10 minutes)
+Run Mode A. Start with the title and abstract, then the contribution statement in the introduction, the conclusion or discussion, and the key figures, tables, and results. Skim section headings and locate the main equations and method without working through their details. Record the problem, principal contribution, initial result, and one question worth checking. Cite the inspected pages for substantive statements and label tentative interpretations. Recommend deep reading, a limited skim, or setting the paper aside for the current goal. A recommendation to stop closes the triage with the current coverage status.
+
+### Pass 2 — Understand the main argument (about one hour, adjustable)
+Use the Mode B workflow through chapter reading. Build the full Coverage Manifest first. Follow the paper's main argument, method, experiment design, and key results, using the questions selected for its paper type. Read across all available in-scope sections and record the purpose of each. Defer detailed proofs, complex derivations, or appendix checks only as explicit work items with their known locations. Use the existing coverage status for what was actually inspected and record what remains, including unavailable items. If a deferred item is needed to judge a material claim, inspect it before treating the claim as verified or carry the claim as unresolved.
+
+Use page-linked notes to record results, assumptions, and unfamiliar terms. Look up definitions as needed and identify external sources separately from paper evidence. At the checkpoint, use the existing Quality Gate to ask the reader to restate the problem, the method's central idea, and what the results show. Record the evidence gaps and the next location to inspect. A checkpoint with deferred in-scope work remains a provisional reading note. When the Mode B work is complete, follow the usual cross-section review and Stage 5 rules.
+
+### Pass 3 — Critique and follow up
+Reopen the deferred items and the pages supporting the central claims. Use Mode C for assumptions, alternative explanations, comparisons with related work, and research gaps. Use Mode D when the goal calls for a derivation check, procedure tracing, or reproduction. Ask which assumptions are necessary, what the experiments establish, and which plausible alternatives remain. Record any derivation or reproduction result at the level actually verified. Mode E can be used at either reading checkpoint when the reader wants to explain the work back.
+
+For a field overview, give priority to terminology, landmark work, and the survey's classification. For research, prioritize novelty, controls, negative findings, and open experiments. For writing, examine how contributions, experimental evidence, and limitations are presented. Keep the same source versions, evidence IDs, and page locators across passes. Recheck locators against the new edition if the source version changes.
+
 ## Stage 0 — Triage and global map
 Record source identity, version, authors, venue/status, date, file/URL, page count if known. Inspect abstract, introduction, conclusion, headings, figures/tables, appendices to build a provisional map. Locate results and ablations without inferring unsupported causality. Identify parent/baseline only with evidence. Provide 5C: Category, Context, Correctness risks, Contributions, Clarity/reproducibility. Recommend depth, not omissions.
 
@@ -57,7 +73,7 @@ Statuses (do not collapse):
 At every checkpoint report covered/known items, remaining items, inaccessible/ambiguous items, newly discovered items, and whether coverage is complete for the available source. A parser's table of contents is not proof of exhaustive inventory. Record image-only material and parser limitations.
 
 ## Chapter-by-chapter execution
-Proceed in original order unless user requests otherwise. Every section receives loss-minimizing factual extraction and omission audit. For each section:
+Proceed in original order unless the user requests a different reading order. In the three-pass route, record any deferred detail at the current checkpoint and return to it before declaring that coverage complete. Every section receives loss-minimizing factual extraction and omission audit. For each section:
 1. State its purpose in the paper's argument.
 2. Extract claims, definitions, assumptions, constraints, procedures, data, metrics, limitations.
 3. Account for its figures, tables, equations, algorithms, captions, notes, footnotes.
@@ -84,7 +100,7 @@ Before Stage 5 distillation, or before finalizing a roundtable synthesis, use th
 4. Retain supported claims with their conditions. Narrow overbroad wording and recheck it. Move unresolved claims to open questions or remove them from the conclusions. If a central claim still lacks verification, mark the synthesis provisional and specify the source or check needed. Include the relevant ledger IDs and retain the visible source-page citations beside the claims so readers can verify the final wording directly.
 
 ## Stage 5 — Distillation
-After processing the in-scope material and running the cross-section evidence review, create a one-page atomic note: bibliographic identity/version; one-sentence Diff; problem; mechanism; assumptions; evidence/experiments; limitations/failure regimes; reproduction notes; open questions; research implications; coverage and inaccessible items. If items remain inaccessible/unaudited, call it provisional.
+After processing the in-scope material and running the cross-section evidence review, create a one-page atomic note: bibliographic identity/version; one-sentence Diff; problem; mechanism; assumptions; evidence/experiments; limitations/failure regimes; reproduction notes; open questions; research implications; coverage and inaccessible items. If in-scope items remain inaccessible, deferred, or unaudited, call the note provisional and list what remains.
 
 ## Analytical roles
 Roles are review lenses, not proof of separate autonomous agents:
