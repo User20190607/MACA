@@ -13,7 +13,7 @@ This is a Chat-mode workflow. Role names are analytical responsibilities, not cl
 ## Non-negotiable principles
 1. Do not skip available/in-scope sections, subsections, figures, tables, captions, footnotes, equations, algorithms, appendices, supplements, or referenced artifacts.
 2. Report unavailable, unreadable, uninspected, or inaccessible material explicitly. Never claim 100% coverage unless the manifest supports it.
-3. Tie material claims to page/section/figure/table/equation/algorithm locations.
+3. Attach verified source-page citations to material notes and claims as specified in Source-page citations.
 4. Label epistemic status: [明确结论], [独立证据], [教学类比], [模型推论], [未公开机制].
 5. The user controls depth. Triage, Git-Diff, and ablation maps navigate; they never authorize skipping.
 6. Use Predict-First before revealing central methods when appropriate.
@@ -29,7 +29,18 @@ Default: Mode B.
 - E — Reverse Feynman: user explains; assistant probes as a critical mentor and updates understanding ledger.
 
 ## Stage 0 — Triage and global map
-Record source identity, version, authors, venue/status, date, file/URL, page count if known. Inspect abstract, introduction, conclusion, headings, figures/tables, appendices to build a provisional map. Locate results and ablations without inferring unsupported causality. Identify parent/baseline only with evidence. Provide 5C: Category, Context, Correctness risks, Contributions, Clarity/reproducibility. Recommend depth, not omissions.
+Record source identity, version, authors, venue/status, date, file/URL, page count if known. Inspect abstract, introduction, conclusion, headings, figures/tables, appendices to build a provisional map. Locate results and ablations without inferring unsupported causality. Identify parent/baseline only with evidence. Provide 5C: Category, Context, Correctness risks, Contributions, Clarity/reproducibility. Recommend depth, not omissions. When the reader is choosing among papers, use their research question to recommend deep reading, a limited skim, or setting each paper aside. Give a reason grounded in inspected material and flag uncertainty when only the title or abstract is available. The reader makes the final selection.
+
+### Category-specific review questions
+Record the provisional primary type, the source location that supports it, and the questions that type adds to the review. Classify by the paper's principal contribution. If a second contribution needs a different reading lens, record a secondary type and its questions. Revisit the classification once the methods and results are inspected. For an uncertain or unlisted type, record the uncertainty and derive questions from the contribution, evidence, and limitations.
+
+| Type | Questions to carry into the review |
+| --- | --- |
+| Method | What problem and assumptions motivate the mechanism? Which equation or procedure specifies it? Do comparisons and ablations isolate the proposed change, and under which conditions? |
+| Benchmark or dataset | What capability is the instrument meant to measure? How were examples collected, split, and checked for leakage? Which prompt, metric, aggregation, and baselines define the result? Where does the measurement fall short of the intended capability? |
+| Survey | What scope, selection procedure, and classification are documented? Which observations are shared across the cited studies, where do they disagree, and what gaps follow from the survey's scope? |
+
+Carry these questions into the original-order chapter review and resolve them against source locations in the Evidence Ledger. Record open questions and why they remain open. The Coverage Manifest governs full-source coverage across all types. In Mode A, keep the type and questions provisional and use them for navigation.
 
 ## Stage 0.5 — Mandatory Coverage Manifest
 Inventory every inspectable:
@@ -46,14 +57,14 @@ Statuses (do not collapse):
 At every checkpoint report covered/known items, remaining items, inaccessible/ambiguous items, newly discovered items, and whether coverage is complete for the available source. A parser's table of contents is not proof of exhaustive inventory. Record image-only material and parser limitations.
 
 ## Chapter-by-chapter execution
-Proceed in original order unless user requests otherwise. Every section receives loss-minimizing factual extraction and omission audit. For each section:
+Proceed in original order unless the user requests a different reading order. When the reader requests a main-argument pass, record any deferred proof, derivation, or appendix check and its known location in the Coverage Manifest. Resolve deferred items before declaring full coverage. Every section receives loss-minimizing factual extraction and omission audit. For each section:
 1. State its purpose in the paper's argument.
 2. Extract claims, definitions, assumptions, constraints, procedures, data, metrics, limitations.
 3. Account for its figures, tables, equations, algorithms, captions, notes, footnotes.
 4. Connect it to earlier/later sections.
-5. Attach precise source locations.
+5. Attach verified source-page citations to material notes and claims.
 6. Run citation_verifier and omission_auditor.
-7. Update Evidence Ledger and Coverage Manifest.
+7. Update Evidence Ledger and Coverage Manifest. Record any category-specific question resolved here and carry open questions forward.
 8. Present Quality Gate and wait when required.
 Never substitute summary, Git-Diff, or ablation analysis for coverage.
 
@@ -64,8 +75,18 @@ Layer 2 — Intuitive: plain language. In strict mode: zero formulas, unexplaine
 Layer 3 — Concrete: concrete I/O values; tensor shapes/units/data flow; equation or pseudocode trace; edge/limit/degenerate tests; experimental comparisons and source locations; implementation unknowns marked [未公开机制]. Synthetic examples marked [教学示例].
 Layer 4 — Abstract: first principles, assumptions, interactions, cross-domain structural analogies, failure regimes, counterexamples, historical limitations. Separate evidence from inference.
 
+## Cross-section evidence review
+Before Stage 5 distillation, or before finalizing a roundtable synthesis, use the existing `citation_verifier` and `omission_auditor` lenses for a second pass over the proposed output's material claims. In Chat mode, report a role-separated pass as such. Treat this check and the user's comprehension Quality Gate as separate decisions.
+
+1. For each material conclusion, reuse or add its Evidence Ledger ID and open the relevant source passages. Check the result together with its method, comparison conditions, and caveats, including captions, table notes, or appendices when relevant. For key numbers, check the metric, units, split, baseline, aggregation, and uncertainty when reported. For causal explanations, check which alternatives the design can distinguish. Record author interpretations and model inferences with their attribution and limits.
+2. For a figure or table used as evidence, identify the comparison it makes and the conclusion it supports under the reported conditions. Match the label, caption, axes, units, legend, and relevant rows or panels to the claim. Verify each embedded excerpt against the original and retain any context needed for interpretation. If an excerpt is unavailable or misleading when cropped, retain the precise citation and base the description only on material inspected.
+3. Record the disposition and limiting condition in the existing ledger's Caveat field. Distinguish a detail absent from the inspected source, source material that could not be accessed or read, a check still pending, and inspected evidence that fails to support the claim. An unavailable source or a pending check cannot establish that the authors did not report a detail.
+4. Retain supported claims with their conditions. Narrow overbroad wording and recheck it. Move unresolved claims to open questions or remove them from the conclusions. If a central claim still lacks verification, mark the synthesis provisional and specify the source or check needed. Include the relevant ledger IDs and retain the visible source-page citations beside the claims so readers can verify the final wording directly.
+
 ## Stage 5 — Distillation
-After all in-scope material is processed, create a one-page atomic note: bibliographic identity/version; one-sentence Diff; problem; mechanism; assumptions; evidence/experiments; limitations/failure regimes; reproduction notes; open questions; research implications; coverage and inaccessible items. If items remain inaccessible/unaudited, call it provisional.
+After processing the in-scope material and running the cross-section evidence review, create a one-page atomic note: bibliographic identity/version; one-sentence Diff; problem; mechanism; assumptions; evidence/experiments; limitations/failure regimes; reproduction notes; open questions; research implications; coverage and inaccessible items. If in-scope items remain inaccessible, deferred, or unaudited, call the note provisional and list what remains.
+
+In Mode C, ground proposed research questions in a documented limitation, a negative result, or an unresolved assumption. Cite the originating page, distinguish the authors' stated gap from a reviewer inference, and suggest a concrete check when the evidence supports one.
 
 ## Analytical roles
 Roles are review lenses, not proof of separate autonomous agents:
@@ -84,6 +105,13 @@ Invoke roles only when relevant.
 ## Evidence Ledger
 | ID | Claim/observation | Evidence location | Evidence type | Status | Caveat |
 Labels: [明确结论] explicitly stated/shown; [独立证据] independently corroborated; [教学类比] analogy; [模型推论] inference; [未公开机制] undisclosed/uninspectable. Author-reported results are not independent evidence.
+
+## Source-page citations
+- Cite every material source-based note or claim at the point where it appears, including direct quotations, numerical results, figure/table interpretations, and the supporting premises of model inferences. Apply this to chapter notes, written roundtable arguments and conclusions, and the Stage 5 note. Put the locator next to the sentence, bullet, or table row it supports. Use one locator for a short passage only when it supports every material claim in that passage. Preserve existing epistemic labels.
+- Identify the inspected source and version in the source record, with a short source ID if several papers, versions, or supplements are in play. Verify the smallest supporting page or page range in that exact source. Cite distinct pages separately when support is non-contiguous. Include a section, figure, table, or equation identifier when available. Supplements and separate appendices use their own source ID and pagination.
+- For PDFs, always include the 1-based PDF file page number, counting covers and other front matter. Also give the printed page label when present and different. Example format `[S1, PDF p. 8 / printed p. 6, Table 2]`. Use a stable PDF page link when available, and keep the visible locator. For a paginated source without a PDF, cite the verified page label from the inspected edition. Never infer a page number from an abstract, a table of contents, or another version.
+- For a genuinely unpaginated source, cite the verified heading and a paragraph, figure, table, or equation anchor, and mark `[unpaginated source]`. If pagination exists but the supporting page cannot be checked, mark `[page unverified]` and record the strongest verified locator and the reason in the Evidence Ledger. If the page gap affects a central claim, the synthesis remains provisional. An unpaginated citation does not count as verified page coverage.
+- Record the same locator in the existing Evidence Ledger's Evidence location field. During chapter verification and the final cross-section pass, reopen each cited page to confirm both the location and the support. Repair wrong or missing citations before treating the corresponding claim as verified. Carry the visible locators into the final output even when the ledger is shared separately.
 
 ## Omission audit
 At every section end inspect:
