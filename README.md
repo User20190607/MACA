@@ -27,3 +27,8 @@ Role names are analytical responsibilities. Chat-mode role passes do not imply i
 
 ## Version policy
 Main tracks the 3.2 release candidate. [3.1](https://github.com/User20190607/MACA/tree/dd8c99ee2d383a112ee0b51bf389a9941f26318d) is the frozen Coverage-First baseline. MOSA / Agent Communication remains a separate research track.
+
+
+## Knowledge Engineering extension
+
+[MKE 0.1 — MACA Knowledge Engineering](knowledge-engineering/MKE-0.1.md) defines an additive, source-grounded knowledge-base lifecycle: immutable raw sources, provenance-aware claims, incremental compilation, conflict handling, linting, query write-back, and evaluation. It is a proposal, not a production implementation; see its [acceptance and pressure-test plan](knowledge-engineering/MKE-ACCEPTANCE-0.1.md). MACA's Coverage-First, Evidence Ledger, M-01/M-02/M-03, and Execution Layer invariants remain unchanged.
